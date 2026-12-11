@@ -362,8 +362,11 @@ const BOOK={es:"Agendar reunión de 30 min",en:"Book a 30-min meeting",de:"30-Mi
 const PHONE_L={es:"Teléfono",en:"Phone",de:"Telefon"};
 const REQ_SUBJ={es:"Solicitud de reunión",en:"Meeting request",de:"Terminanfrage"};
 const REQ_BODY={es:"Hola Darwin,\n\nMe gustaría agendar una reunión de 30 minutos sobre: \n\nEmpresa: \nFechas y horas posibles (con zona horaria): \n\nGracias,",en:"Hi Darwin,\n\nI would like to schedule a 30-minute meeting about: \n\nCompany: \nPossible dates and times (with time zone): \n\nThanks,",de:"Hallo Darwin,\n\nich würde gern einen 30-minütigen Termin vereinbaren zum Thema: \n\nUnternehmen: \nMögliche Termine (mit Zeitzone): \n\nDanke,"};
+const CAL_T={es:"Reunión con Darwin Sanabria (30 min)",en:"Meeting with Darwin Sanabria (30 min)",de:"Termin mit Darwin Sanabria (30 Min.)"};
+const CAL_D={es:"Reunión de 30 minutos sobre IA, gestión de programas o calidad.\n\nTema:\nEmpresa:\n\nCambia la fecha y la hora a tu conveniencia y guarda: Darwin recibirá la invitación. Añade Google Meet o el enlace de tu videollamada.\n\nContacto: dwsanabria77@gmail.com · +49 176 80563468",en:"30-minute meeting about AI, program management or quality.\n\nTopic:\nCompany:\n\nChange the date and time to suit you and save: Darwin will receive the invitation. Add Google Meet or your video call link.\n\nContact: dwsanabria77@gmail.com · +49 176 80563468",de:"30-minütiger Termin zu KI, Programmmanagement oder Qualität.\n\nThema:\nUnternehmen:\n\nPassen Sie Datum und Uhrzeit an und speichern Sie: Darwin erhält die Einladung. Fügen Sie Google Meet oder Ihren Videolink hinzu.\n\nKontakt: dwsanabria77@gmail.com · +49 176 80563468"};
+const calUrl=()=>{const d=new Date();d.setDate(d.getDate()+1);while(d.getDay()===0||d.getDay()===6)d.setDate(d.getDate()+1);const ymd=d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0");return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(CAL_T[cur])+"&dates="+ymd+"T100000/"+ymd+"T103000&ctz=Europe/Berlin&add=dwsanabria77@gmail.com&details="+encodeURIComponent(CAL_D[cur])};
 const reqUrl=()=>"mailto:dwsanabria77@gmail.com?subject="+encodeURIComponent(REQ_SUBJ[cur])+"&body="+encodeURIComponent(REQ_BODY[cur]);
-const REQ={es:"Solicitar reunión",en:"Request a meeting",de:"Termin anfragen"};
+const REQ={es:"Agendar cita en el calendario",en:"Schedule a meeting",de:"Termin im Kalender eintragen"};
 const LANGN={es:"Spanish",en:"English",de:"German"};
 let sampleFn=null,busy=false,hist=[];
 const addMsg=(cls,text)=>{const d=document.createElement('div');d.className='msg '+cls;d.textContent=text;$('askLog').appendChild(d);$('askLog').scrollTop=1e6;return d};
@@ -434,7 +437,7 @@ $('aiproj').innerHTML=t.ai.map((a,i)=>`<article><div class="res"><b>${aiBig[i]}<
 $('skills').innerHTML=t.sk.map((g,gi)=>`<div><h3>${g[0]}</h3><ul>${g[1].map((s,k)=>{const v=skV[gi][k];const lab=v?(t[v]||v):'';return `<li><span>${s}</span>${lab?`<i>${lab}</i>`:''}</li>`}).join('')}</ul></div>`).join('');
 $('conList').innerHTML=`<li>${t.con[0]}: <a href="mailto:dwsanabria77@gmail.com">dwsanabria77@gmail.com</a></li><li>${PHONE_L[cur]}: <a href="tel:+4917680563468">+49 176 80563468</a></li><li>${t.con[1]}: <a href="https://www.linkedin.com/in/dwnsanabria/" target="_blank" rel="noopener">linkedin.com/in/dwnsanabria</a></li><li>${t.con[2]}</li><li>${t.con[3]}</li>`;
 renderAsk();renderExtra();
-['bookTop','bookCon'].forEach(id=>{const b=$(id);const cal=BOOK_URL.startsWith('https://');b.textContent=cal?BOOK[cur]:REQ[cur];b.href=cal?BOOK_URL:reqUrl();if(cal){b.target="_blank";b.rel="noopener"}else{b.removeAttribute("target")}b.hidden=false});
+['bookTop','bookCon'].forEach(id=>{const b=$(id);const cal=BOOK_URL.startsWith('https://');b.textContent=cal?BOOK[cur]:REQ[cur];b.href=cal?BOOK_URL:calUrl();b.target="_blank";b.rel="noopener";b.hidden=false});
 draw();
 try{localStorage.setItem('cvLang',cur)}catch(e){}
 };
