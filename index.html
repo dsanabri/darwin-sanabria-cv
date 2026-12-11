@@ -359,12 +359,15 @@ $('modes').innerHTML=x.modes.map(m=>`<article><h3>${m[0]}</h3><p>${m[1]}</p></ar
 $('faqs').innerHTML=x.faq.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')};
 const BOOK_URL="";
 const BOOK={es:"Agendar reunión de 30 min",en:"Book a 30-min meeting",de:"30-Min.-Termin buchen"};
-const REQ_URL="https://www.linkedin.com/in/dwnsanabria/";
+const PHONE_L={es:"Teléfono",en:"Phone",de:"Telefon"};
+const REQ_SUBJ={es:"Solicitud de reunión",en:"Meeting request",de:"Terminanfrage"};
+const REQ_BODY={es:"Hola Darwin,\n\nMe gustaría agendar una reunión de 30 minutos sobre: \n\nEmpresa: \nFechas y horas posibles (con zona horaria): \n\nGracias,",en:"Hi Darwin,\n\nI would like to schedule a 30-minute meeting about: \n\nCompany: \nPossible dates and times (with time zone): \n\nThanks,",de:"Hallo Darwin,\n\nich würde gern einen 30-minütigen Termin vereinbaren zum Thema: \n\nUnternehmen: \nMögliche Termine (mit Zeitzone): \n\nDanke,"};
+const reqUrl=()=>"mailto:dwsanabria77@gmail.com?subject="+encodeURIComponent(REQ_SUBJ[cur])+"&body="+encodeURIComponent(REQ_BODY[cur]);
 const REQ={es:"Solicitar reunión",en:"Request a meeting",de:"Termin anfragen"};
 const LANGN={es:"Spanish",en:"English",de:"German"};
 let sampleFn=null,busy=false,hist=[];
 const addMsg=(cls,text)=>{const d=document.createElement('div');d.className='msg '+cls;d.textContent=text;$('askLog').appendChild(d);$('askLog').scrollTop=1e6;return d};
-const facts=()=>{const t=L.en;return ["Name: Darwin Sanabria. Based in Düsseldorf, Germany; EU work authorization; worldwide coverage; travel up to 33%. Email dwsanabria77@gmail.com; LinkedIn linkedin.com/in/dwnsanabria.","Roles: "+t.role,"Summary: "+t.sum,"Key figures: "+t.kpis.map((k,i)=>kpiN[i]+" "+k).join("; "),"Services: "+t.svc.map(s=>s.t+": "+s.p.join("; ")).join(" | "),"International: "+t.regions.map(r=>r.c+" ("+r.k+"): "+r.p.join("; ")).join(" | "),"Career: "+t.jobs.map(j=>j.w+" — "+j.r+", "+j.o+": "+j.p.join(" ")+" ["+j.c.join(", ")+"]").join(" | "),"Results: "+t.cases.map((c,i)=>caseN[i]+" "+c.u+" — problem: "+c.p+" action: "+c.a).join(" | "),"AI quality targets (targets set before release, NOT measured results): "+t.ai.map((a,i)=>a.t+": "+a.g.map((g,k)=>g+" "+aiG[i][k]).join(", ")).join(" | "),"Skills: "+t.sk.map((g,gi)=>g[0]+": "+g[1].join("; ")).join(" | ")+". Lean, Six Sigma and Kaizen: in-depth knowledge, no formal certification. AI-driven 3D printing and design optimization: strong knowledge.","Languages: Spanish native, English C1, German B1.2."].join("\n")};
+const facts=()=>{const t=L.en;return ["Name: Darwin Sanabria. Based in Düsseldorf, Germany; EU work authorization; worldwide coverage; travel up to 33%. Email dwsanabria77@gmail.com; phone +49 176 80563468; LinkedIn linkedin.com/in/dwnsanabria.","Roles: "+t.role,"Summary: "+t.sum,"Key figures: "+t.kpis.map((k,i)=>kpiN[i]+" "+k).join("; "),"Services: "+t.svc.map(s=>s.t+": "+s.p.join("; ")).join(" | "),"International: "+t.regions.map(r=>r.c+" ("+r.k+"): "+r.p.join("; ")).join(" | "),"Career: "+t.jobs.map(j=>j.w+" — "+j.r+", "+j.o+": "+j.p.join(" ")+" ["+j.c.join(", ")+"]").join(" | "),"Results: "+t.cases.map((c,i)=>caseN[i]+" "+c.u+" — problem: "+c.p+" action: "+c.a).join(" | "),"AI quality targets (targets set before release, NOT measured results): "+t.ai.map((a,i)=>a.t+": "+a.g.map((g,k)=>g+" "+aiG[i][k]).join(", ")).join(" | "),"Skills: "+t.sk.map((g,gi)=>g[0]+": "+g[1].join("; ")).join(" | ")+". Lean, Six Sigma and Kaizen: in-depth knowledge, no formal certification. AI-driven 3D printing and design optimization: strong knowledge.","Languages: Spanish native, English C1, German B1.2."].join("\n")};
 const ask=async q=>{
 if(busy||!q.trim())return;busy=true;const a=ASK[cur];
 addMsg('q',q);
@@ -429,9 +432,9 @@ $('jobs').innerHTML=t.jobs.map(j=>`<div class="job"><div class="when">${j.w}</di
 $('cases').innerHTML=t.cases.map((c,i)=>`<article class="case"><div class="res"><b>${caseN[i]}</b><span class="note">${c.u}</span></div><dl><dt>${t.pa[0]}</dt><dd>${c.p}</dd><dt>${t.pa[1]}</dt><dd>${c.a}</dd></dl><div class="tags">${c.t.map(x=>`<span>${x}</span>`).join('')}</div></article>`).join('');
 $('aiproj').innerHTML=t.ai.map((a,i)=>`<article><div class="res"><b>${aiBig[i]}</b><span class="note">${a.b}<br>${t.ref}</span></div><h3>${a.t}</h3><p>${a.d}</p><p class="st">${t.crit}</p><ul class="goals">${a.g.map((g,k)=>`<li><span>${g}</span><b>${aiG[i][k]}</b></li>`).join('')}</ul></article>`).join('');
 $('skills').innerHTML=t.sk.map((g,gi)=>`<div><h3>${g[0]}</h3><ul>${g[1].map((s,k)=>{const v=skV[gi][k];const lab=v?(t[v]||v):'';return `<li><span>${s}</span>${lab?`<i>${lab}</i>`:''}</li>`}).join('')}</ul></div>`).join('');
-$('conList').innerHTML=`<li>${t.con[0]}: dwsanabria77@gmail.com</li><li>${t.con[1]}: <a href="https://www.linkedin.com/in/dwnsanabria/">linkedin.com/in/dwnsanabria</a></li><li>${t.con[2]}</li><li>${t.con[3]}</li>`;
+$('conList').innerHTML=`<li>${t.con[0]}: <a href="mailto:dwsanabria77@gmail.com">dwsanabria77@gmail.com</a></li><li>${PHONE_L[cur]}: <a href="tel:+4917680563468">+49 176 80563468</a></li><li>${t.con[1]}: <a href="https://www.linkedin.com/in/dwnsanabria/" target="_blank" rel="noopener">linkedin.com/in/dwnsanabria</a></li><li>${t.con[2]}</li><li>${t.con[3]}</li>`;
 renderAsk();renderExtra();
-['bookTop','bookCon'].forEach(id=>{const b=$(id);const cal=BOOK_URL.startsWith('https://');b.textContent=cal?BOOK[cur]:REQ[cur];b.href=cal?BOOK_URL:REQ_URL;b.hidden=false});
+['bookTop','bookCon'].forEach(id=>{const b=$(id);const cal=BOOK_URL.startsWith('https://');b.textContent=cal?BOOK[cur]:REQ[cur];b.href=cal?BOOK_URL:reqUrl();if(cal){b.target="_blank";b.rel="noopener"}else{b.removeAttribute("target")}b.hidden=false});
 draw();
 try{localStorage.setItem('cvLang',cur)}catch(e){}
 };
